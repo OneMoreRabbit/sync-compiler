@@ -114,9 +114,10 @@ The tool **never** mutates `<org>.yml`. Promotion of drives from snapshot to sou
 ```
 
 The authoritative documents live in the Atlas vault, not here:
-`components/sync-compile/docs/sync-compile-architecture-v0_5.md` (how it works, with diagrams)
-and `components/sync-compile/docs/provides/compiled-sync-plan-v0_6.md` (the plan it emits,
-field by field). `docs/registry_schema.md` in this repo is a pointer to them.
+`components/sync-compile/docs/sync-compile-architecture-v0_7.md` (how it works, with
+diagrams) and `components/sync-compile/docs/provides/compiled-sync-plan-v0_10.md` (the
+plan it emits, field by field). `docs/registry_schema.md` in this repo is a pointer to
+them.
 
 ## Relationship to Ansible
 
@@ -133,15 +134,16 @@ Two different numbers, and they move independently:
 
 - **Input**: `<org>.yml` and the discovery snapshot carry `meta.version: "0.4"`. v0.2 and
   v0.3 layouts trigger a fail-fast with operator-friendly migration instructions.
-- **Output**: the compiled plan carries `schema_version: "0.6"` — the
-  `compiled-sync-plan` contract version, which is not this package's version.
+- **Output**: the compiled plan carries `schema_version: "0.10"` — the
+  `compiled-sync-plan` contract version, which is not this package's version and does
+  not move with it.
 
 Installed from tags only. See `release-notes.md` for what each release changed.
 
 ## Development
 
 ```bash
-pytest                          # 135 tests; coverage floor 85%
+pytest                          # 173 tests; coverage floor 85%
 pytest --cov
 ruff check src/ tests/
 mypy src/

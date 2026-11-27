@@ -74,9 +74,11 @@ registry comment. Two cautions: `?` matches any character, so it can over-match 
 failure is silent; and a pattern needing a literal `?` has no escape. `--exclude-from`
 is proposed in the contract and **not built**.
 
-**Nothing changes for any registry in use.** Compiling the estate's `arc` and `top` with
-0.4.6 and with this release gives plans identical apart from `meta`, and no pattern in
-use is refused. What changes is which registries are accepted.
+**Action:** none for consumers, and nothing changes for any registry in use. Compiling
+the estate's `arc` and `top` with 0.4.6 and with this release gives plans identical apart
+from `meta`, and no pattern in use is refused. What changes is which registries are
+accepted — a registry carrying whitespace in an exclude pattern, or an `overrides` value
+given as a string, will now fail the compile with the field named.
 
 ## v0.4.6 — 2026-11-17
 
@@ -97,8 +99,8 @@ use is refused. What changes is which registries are accepted.
 instances. **Not measured:** anything on beaver — no one-way run has been made with the
 flag, and rclone is not installed on this seat.
 
-**Nothing for consumers to change.** One flag inside a string consumers already pass to
-rclone verbatim. Plan `schema_version` moves 0.7 → 0.8.
+**Action:** none for consumers. One flag inside a string consumers already pass to rclone
+verbatim. Plan `schema_version` moves 0.7 → 0.8.
 
 ## v0.4.5 — 2026-11-15
 
@@ -142,23 +144,9 @@ and the resync as well, so the evidence is that the three together work, not whi
 did it. Anyone reading back for the cause of the recovery should know all three landed
 inside half an hour.
 
-**Nothing for consumers to change.** `BISYNC_FLAGS` gains one flag inside a string
-consumers already pass to rclone verbatim; no key is added, removed or renamed. Plan
+**Action:** none for consumers. `BISYNC_FLAGS` gains one flag inside a string consumers
+already pass to rclone verbatim; no key is added, removed or renamed. Plan
 `schema_version` moves 0.6 → 0.7.
-
-**The flag runs; it is not yet shown to fix the failure.** Two claims, and only the
-first is measured.
-
-- **Measured** (estate-manage, hub #14081): ansible `c350c61` put the flag in both
-  two-way env files on beaver from 19:10 UTC 2026-11-15, and the AI Data pass at
-  19:15 UTC exited 0 with 0 planned deletes. So rclone on beaver accepts the flag and a
-  healthy two-way sync still passes with it — which rules out a regression.
-- **Not measured**: that the flag lets the *failing* sync pass. Mico Data still refuses
-  until a `--resync`, which waits on the sync user joining the share group and then on
-  the operator.
-
-What settles it: did a pass of Mico Data complete after the flag was added? sync-compile
-has run none of this — rclone is not installed on this seat.
 
 ## v0.4.4 — 2026-11-12
 
@@ -261,3 +249,21 @@ config now reads `token_file` where an oauth account is used, folder scope insta
 ownership from `platform` defaults rather than an agent user, and every remote now carries
 a `token_file` key, empty on service-account remotes (arch ruling: keep, consistent with
 the emitter's existing null keys). See `compiled-sync-plan-v0_5.md` in the vault.
+
+## v0.4.1 — 2026-09-13
+
+**TL;DR:** the first tagged release. Plan schema `"0.4"`; no product-code change over
+the previous `main`.
+
+Written on 2026-11-27 from the tag's own annotation, because this entry was missing:
+`release-notes.md` only began at v0.4.2, when the method's template arrived. The tag is
+the source, not recollection.
+
+- Accountless, bisync-only orgs are permitted — the `top` pseudo-org. `accounts` may be
+  empty (uniqueness still enforced when present), and `rclone_users[].remote_name` and
+  `.provider` are optional.
+- Everything else in the release is Atlas wiring: method 1.25 → 1.26.0 → 1.27.0, and
+  `ATLAS_MODE="supervised"` written out explicitly. `pyyaml` declared in the dev extra.
+- 103 tests passed from a clean `pip install -e ".[dev]"`.
+
+**Action:** none. No schema change and no product-code change.

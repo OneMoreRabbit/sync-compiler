@@ -7,8 +7,8 @@ The authoritative documents are in the Atlas vault:
 
 | For | Read |
 |---|---|
-| how sync-compile works, with diagrams | `components/sync-compile/docs/sync-compile-architecture-v0_5.md` |
-| the plan it emits, field by field | `components/sync-compile/docs/provides/compiled-sync-plan-v0_6.md` |
+| how sync-compile works, with diagrams | `components/sync-compile/docs/sync-compile-architecture-v0_7.md` |
+| the plan it emits, field by field | `components/sync-compile/docs/provides/compiled-sync-plan-v0_10.md` |
 | the `cloud_sync` and `shares` fields on an agent record | `components/sync-compile/docs/provides/agent-shares-schema-v0_5.md` |
 | who owns which registry file | `components/rbac-compile/docs/provides/registry-handoff-v0_6.md` |
 
