@@ -48,6 +48,23 @@ Things owed to `compiled-sync-plan` at its **next revision for another reason** 
 not worth a version of their own. Recorded here because a note that lives only in
 a hub message expires silently.
 
+### Until the vault pins method 1.36.3: two interim rules when archiving
+From arch, hub #17715. The method seat fixed the validator's blind spot for
+archive subfolders and the needs view's archived-answer link in 1.36.3, which
+is prepared but not released.
+
+Until our vault pins it:
+- **Check `[[links]]` by hand** when archiving into a dated folder. The
+  validator reads `archive/*.md` only, not `archive/<dated folder>/*.md`, so it
+  gives a false clean.
+- **Archive contracts directly into `docs/provides/archive/`, never into a
+  subfolder there** — two method readers look only at its top level.
+
+Verified 2026-12-01: every archive under `components/sync-compile/` is flat,
+and all twelve archived contracts sit at the top level of
+`docs/provides/archive/`. So this component already complies; the rule matters
+the next time something is archived, not retrospectively.
+
 ### component.md: beaver's version and the limit being in force
 From arch, hub #14760. Fold into the **next vault PR raised for another
 reason**; arch said no PR for this alone.
